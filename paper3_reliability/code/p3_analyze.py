@@ -102,7 +102,7 @@ def q3_controls(v1, v2):
     out += ["### 2. Positive control: individual alpha peak frequency, visit 1 vs visit 2", "",
             f"ICC(2,1) {e:.3f} [{lo:.3f}, {hi:.3f}], n = {nn}; median {iaf.v1.median():.2f} Hz.", ""]
     p = V.people().set_index("key")
-    recs = pd.read_csv(V.RECS, dtype=str).set_index("path")
+    recs = pd.read_csv(V.RECS, dtype=str).drop_duplicates("path").set_index("path")  # a file can be listed twice
     mont = {k: (recs.montage.get(p.loc[k, "v1"][0]), recs.montage.get(p.loc[k, "v2"][0])) for k in a.index}
     same = pd.Series({k: m[0] == m[1] for k, m in mont.items()})
     out += [f"### 3. Same-equipment check (montage of the first recording of each visit)", "",
