@@ -1,20 +1,26 @@
-TITLE: How reliable are EEG microstates in routine clinical EEG? Repeat visits, recording length and electrode number in 2,094 hospital recordings
+TITLE: Reliability of EEG microstates in routine clinical EEG: repeat visits, vigilance and the smallest detectable change in 2,094 hospital recordings
 
 RUNNING: Reliability of microstates in clinical EEG
 
-AUTHORS: Mohammed T. AlQarni^1,*^, Nawaf Alghamdi^1^, Mohammed Alasad^1^
+AUTHORS: Mohammed T. AlQarni^1,*^, Nawaf Alghamdi^2^
 
-AFFIL: ^1^ [Department, Institution, City, Country]
+AFFIL: ^1^ College of Medicine, Imam Abdulrahman Bin Faisal University, Dammam, Saudi Arabia
 
-CORR: * Corresponding author: Mohammed T. AlQarni, [postal address], [email address]
+AFFIL: ^2^ College of Computer Science and Information Technology, Imam Abdulrahman Bin Faisal University, Dammam, Saudi Arabia
 
-WORDS: Abstract 250 words; main text 4,506 words (Introduction to Conclusions, without tables); 6 tables; 3 figures.
+CORR: * Corresponding author: Mohammed T. AlQarni, College of Medicine, Imam Abdulrahman Bin Faisal University, Dammam, Saudi Arabia. E-mail: [corresponding author e-mail]
+
+ORCID: Mohammed T. AlQarni [ORCID]; Nawaf Alghamdi [ORCID]
+
+ACK: We thank the Neural Engineering Data Consortium at Temple University for making the TUH EEG corpora available, and the developers of MICROSTATELAB, Pycrostates, MNE-Python, EEGLAB and GNU Octave.
+
+WORDS: Abstract 248 words; main text 5,741 words (Introduction to Conclusions, without tables and legends); 8 tables; 4 figures.
 
 # Abstract
 
-EEG microstates are proposed as markers of brain state in epilepsy and other disorders, but their reliability has been measured mainly in small groups of healthy volunteers in the laboratory. We measured reliability in routine hospital EEG from the Temple University Hospital corpus, following an analysis plan time-stamped before any reliability value was computed, with the reference software MICROSTATELAB at its default settings and the Koenig 2002 normative maps. In 2,094 recordings, two halves of the same recording agreed well (ICC(2,1) 0.86 to 0.97 for duration, occurrence and coverage of maps A to D). Between two hospital visits in 325 people, agreement was moderate (ICC 0.45 to 0.66), similar in people with normal EEG and in people with epilepsy, and lower when visits were a year or more apart. Pairing each person with another person's second visit gave ICC values near 0. Individual alpha peak frequency, regarded as a stable trait, was only moderately stable between the same visits (ICC 0.44). Two minutes of clean EEG reproduced the 14-minute values with ICC of at least 0.89. Ten instead of 19 electrodes, other template maps, and fitting at all samples instead of at peaks of global field power each changed some measures substantially. A vigilance index correlated with microstate duration. Microstate measures are precise within a clinical recording. The lower agreement between visits matches that of a standard EEG marker and is better explained by changes in the patient's state than by measurement error. Analysis settings must be fixed and reported.
+EEG microstates are proposed as markers of brain state in epilepsy and other disorders, but their reliability is known mainly from healthy laboratory volunteers. We measured it in routine hospital EEG (Temple University Hospital corpus) with MICROSTATELAB at default settings and the Koenig 2002 maps, following an analysis plan time-stamped in advance. In 2,094 recordings, two halves of one recording agreed well (intraclass correlation, ICC(2,1), 0.86 to 0.97 for duration, occurrence and coverage of maps A to D), and 2 minutes of clean EEG reproduced the 14-minute values (ICC at least 0.89). Between two hospital visits in 325 people, agreement was moderate (ICC 0.45 to 0.66), similar with normal EEG and with epilepsy, and lower when visits were a year or more apart; pairing visits of different people gave values near 0. Alpha peak frequency was no more stable (ICC 0.44). Changes in a posterior alpha/theta vigilance index explained 7% to 16% of the change in durations between visits and at most 2% of the change in coverage, and correcting for them raised agreement by at most 0.05. The smallest change in one person that exceeded measurement variation was 40% to 71% of the median between visits and 20% to 34% within a recording. Detecting a 10% change would need 34 to 103 people in a paired design, or 88 to 230 per group. Electrode number, template maps and fitting method each changed some measures substantially. Clinical microstate measures suit group studies with fixed settings, not single-patient follow-up.
 
-KEYWORDS: EEG microstates; test-retest reliability; intraclass correlation; clinical EEG; epilepsy; MICROSTATELAB
+KEYWORDS: EEG microstates; test-retest reliability; clinical EEG; epilepsy; vigilance; smallest detectable change
 
 # 1. Introduction
 
@@ -24,11 +30,13 @@ A marker can only be useful if it gives similar values when the same person is m
 
 These studies share three features. Participants were healthy, recordings were made in a laboratory with a controlled eye state, and the time between sessions was short. Clinical EEG differs on each point. Patients are often drowsy, take medicines that change the EEG, may have abnormal EEG, and come back months or years later for a reason related to their illness. Recordings are made with clinical electrode montages, sometimes with missing electrodes, and they contain artefacts and photic stimulation. Studies in low-resource settings often use fewer electrodes. It is not known how reliable microstate measures are under these conditions, and in particular whether they are reliable in people with epilepsy.
 
+A reliability coefficient also leaves two practical questions open. If agreement between visits is lower than within a session, is this because the brain state of the patient differs between visits, for example in vigilance, or because of noise that no correction can remove? And how large must a change be, in one patient or in a group, before it can be trusted? A clinician who wants to follow a patient on a new drug, and a researcher who plans a trial, need an answer in the units of the measure, not only a reliability coefficient.
+
 A second problem is that microstate results depend on analysis choices: which template maps are used, whether labels are assigned only at peaks of global field power (GFP) or at every sample, how labels are smoothed, and which software is used. Two widely used open tools, MICROSTATELAB for EEGLAB (Nagabhushan Kalburgi et al. 2024) and Pycrostates for MNE-Python (Férat et al. 2022), make different default choices. How much these choices change the values in clinical data has not been reported.
 
-We therefore measured the reliability of microstate measures in routine clinical EEG from the Temple University Hospital (TUH) EEG corpus (Obeid and Picone 2016). We asked seven questions, fixed in a written analysis plan before any reliability value was computed: (1) do the main tools agree when given the same data and maps; (2) how much does the choice of template maps change the results; (3) how stable are the measures between two hospital visits, in people with normal EEG and in people with epilepsy; (4) how many minutes of EEG are needed; (5) what changes when 10 instead of 19 electrodes are used; (6) how much does the fitting method change the results; and (7) how strongly are the measures related to vigilance. We used the reference implementation, MICROSTATELAB, with its default settings and the Koenig 2002 normative maps. The results therefore describe a standard analysis that other groups can repeat.
+We therefore measured the reliability of microstate measures in routine clinical EEG from the Temple University Hospital (TUH) EEG corpus (Obeid and Picone 2016). We asked seven questions, fixed in a written analysis plan before any reliability value was computed: (1) do the main tools agree when given the same data and maps; (2) how much does the choice of template maps change the results; (3) how stable are the measures between two hospital visits, in people with normal EEG and in people with epilepsy; (4) how many minutes of EEG are needed; (5) what changes when 10 instead of 19 electrodes are used; (6) how much does the fitting method change the results; and (7) how strongly are the measures related to vigilance. After the first results were seen, two further questions were added to the plan before they were computed: (8) how much of the change between visits is explained by vigilance, and (9) what is the smallest change that exceeds measurement variation, and how many people would a study need. We used the reference implementation, MICROSTATELAB, with its default settings and the Koenig 2002 normative maps. The results therefore describe a standard analysis that other groups can repeat.
 
-# 2. Methods
+# 2. Materials and methods
 
 ## 2.1 Data
 
@@ -38,7 +46,7 @@ The repeat-visit analysis used every person in TUEP, TUAB and TUSZ with at least
 
 ## 2.2 Analysis plan and changes to it
 
-The analysis plan was written on 10 December 2026, before any microstate measure was computed for this study. It names every comparison, the statistic, the inclusion rules and the interpretation scale. Three dated amendments were added before any reliability value was computed: (1) MICROSTATELAB under GNU Octave became the main method, replacing our own Python implementation, which was kept only for the tool comparison; (2) TUEG was left out of the repeat-visit analysis, for the reason given above; and (3) four control analyses were added (Section 2.7). Each version of the plan is identified by its SHA-256 checksum. The plan, its amendments and the analysis code were placed in a public GitHub repository before the reliability values were computed (Section 2.10). Findings examined after the results were seen are labelled post hoc.
+The analysis plan was written on 10 December 2026, before any microstate measure was computed for this study. It names every comparison, the statistic, the inclusion rules and the interpretation scale. Three dated amendments were added before any reliability value was computed: (1) MICROSTATELAB under GNU Octave became the main method, replacing our own Python implementation, which was kept only for the tool comparison; (2) TUEG was left out of the repeat-visit analysis, for the reason given above; and (3) four control analyses were added (Section 2.7). A fourth amendment, dated 11 December 2026, was added after the results of questions 1 to 7 had been seen and before either of its two analyses was computed (questions 8 and 9, Section 2.6). Those analyses were therefore planned, but not blind to the earlier results. Each version of the plan is identified by its SHA-256 checksum. The plan, its amendments and the analysis code were placed in a public GitHub repository before the reliability values were computed (Section 2.10). Findings examined after the results were seen are labelled post hoc.
 
 Our group had looked at microstate measures in the TUEP data before this study, in exploratory analyses of whether they separate people with and without epilepsy (area under the curve 0.52 to 0.59). Those analyses concerned group differences, which this study does not test, and they did not compute any reliability value.
 
@@ -74,6 +82,10 @@ For each map we used the three measures as defined in MICROSTATELAB: mean durati
 
 **Q7. Vigilance.** Eye state and sleep stage are not annotated in a usable way. As an index of vigilance we computed the ratio of alpha (8 to 12 Hz) to theta (4 to 8 Hz) power at P3, P4, O1 and O2 (Welch spectra of the 1 to 40 Hz signal), with lower values meaning drowsier EEG or open eyes (Brodbeck et al. 2012). We computed its Spearman correlation with each measure, and the correlation between the change in the index and the change in each measure between visits.
 
+**Q8. Vigilance and the change between visits.** For each measure, the change between visits (visit 2 minus visit 1) was regressed on the change in the log alpha/theta ratio, and we report the share of variance explained (R^2^). Each value was then corrected for vigilance by subtracting the regression slope times the difference between its log ratio and the mean log ratio of all 650 visits, and the ICC was computed again. To avoid fitting the slope on the people it corrects, the slope was estimated by 10-fold cross-fitting across people (seed 2026): the slope for one tenth of the people came from the other nine tenths. Intervals came from 1,000 resamples of people, with the cross-fitting repeated in each. After seeing the result we repeated the correction with each person's own mean log ratio in place of the mean of all visits (post hoc). This version removes only the change in vigilance within a person and leaves stable differences between people in place.
+
+**Q9. Smallest detectable change and sample size.** From the differences between visits we computed the standard error of measurement (SEM, the standard deviation of the differences divided by the square root of 2) and the smallest detectable change at 95% confidence (SDC, 1.96 times the square root of 2 times the SEM), in the units of each measure and as a percentage of its median at visit 1 (Weir 2005; de Vet et al. 2006). The same was done for the two 7-minute halves of one recording. With normal approximations, a two-sided alpha of 0.05 and a power of 0.80, we computed the number of people needed to detect a change of 10% of the median in a paired design (one group measured twice), without and with the vigilance correction of Q8, and in a design comparing two independent groups.
+
 ## 2.7 Controls
 
 Four controls were added to the plan before reliability was computed. (1) In a shuffle control, visit 1 of each person was paired with visit 2 of a randomly chosen other person (1,000 random pairings in which nobody was paired with their own second visit); the agreement should then be near zero. (2) As a positive control, we computed individual alpha peak frequency at each visit, the frequency of maximum power between 7 and 13 Hz in the mean spectrum of P3, P4, O1 and O2 (2 to 20 Hz signal, Welch spectra with 0.25 Hz resolution). Alpha peak frequency has been reported to be a stable trait in healthy adults (Grandy et al. 2013). (3) To test whether recording equipment makes visits look alike, we compared agreement in people whose two visits used the same TUH montage with agreement in people whose visits used different montages. (4) We confirmed that no recording file was used in both visits of a person.
@@ -84,11 +96,15 @@ Agreement was measured with the intraclass correlation coefficient ICC(2,1), a t
 
 ## 2.9 Ethics
 
-The TUH EEG corpora are de-identified and publicly available to researchers under a data use agreement. This secondary analysis did not involve contact with patients. [Authors to add the statement of their institutional review board, or the waiver that applies.]
+The TUH EEG corpora are de-identified and publicly available to researchers under a data use agreement. This secondary analysis did not involve contact with patients. Ethics approval is described under Statements and Declarations.
 
 ## 2.10 Software and code availability
 
 Preprocessing and data handling used Python 3 with MNE-Python, NumPy, SciPy and pandas. MICROSTATELAB ran under GNU Octave 11.3.0. Figures were produced with Matplotlib (Hunter 2007) directly from the group-level results; the plotting script is part of the published code. The analysis plan with its amendments and checksums, and all analysis code, are available at https://github.com/Mohammed-T-AlQarni/Neurostate-Papers (folder paper3_reliability).
+
+## 2.11 Use of AI tools
+
+An AI assistant (Claude, Anthropic) was used to write analysis code and to draft the text of this article. The authors checked the code, the results and the text, and take full responsibility for the content.
 
 # 3. Results
 
@@ -96,7 +112,7 @@ Preprocessing and data handling used Python 3 with MNE-Python, NumPy, SciPy and 
 
 Table 1 describes the 2,094 people of the main analyses and the 325 people of the repeat-visit analysis. In the main data, 2,029 people (96.9%) had the full 14 minutes of clean EEG. In the repeat-visit group, the median clean length was 14 minutes at both visits. The two visits were in the same calendar year for 175 people and at least one year apart for 97; the year was missing for 53 TUAB people.
 
-TABLE: Table 1. Cohorts
+TABLE: **Table 1** Cohorts
 | Group | n | Age, years, median [IQR] | Female, % | Repeat visits: n | Age, median | Female, % | Years between visits, median (max) |
 |---|---|---|---|---|---|---|---|
 | TUAB normal EEG | 1,297 | 44 [31, 55] | 55.7 | 92 | 40.5 | 57.6 | 1 (3); 53 missing |
@@ -111,7 +127,7 @@ NOTE: Age at the first recording used. Sex was missing for 3 people. IQR, interq
 
 Without smoothing, MICROSTATELAB, Pycrostates and our implementation assigned the same map to 100% of samples in all 10 recordings (Table 2). With removal of short segments, Pycrostates and our implementation again agreed on every sample. Coverage was identical across tools. Durations from MICROSTATELAB were one sample (7.8 ms at 128 Hz) shorter, as expected from its definition of duration. Because occurrence is divided by summed duration, MICROSTATELAB also gave higher occurrence; the difference was largest for unsmoothed labels, where segments are only a few samples long. The two implementations of Pascual-Marqui smoothing agreed on 88% of samples, and the peak setting agreed with all-sample fitting on 69% to 73% of samples.
 
-TABLE: Table 2. Agreement between tools on the same data and maps (10 TUAB recordings)
+TABLE: **Table 2** Agreement between tools on the same data and maps (10 TUAB recordings)
 | Comparison | Same label, min | Same label, median | Largest difference: duration (ms) | occurrence (per s) | coverage (%) |
 |---|---|---|---|---|---|
 | Our code vs Pycrostates, no smoothing | 1.000 | 1.000 | 0 | 0 | 0 |
@@ -125,7 +141,7 @@ NOTE: Differences in rows 1 to 3 use one shared definition of each measure. With
 
 Table 3 gives the measures for all 2,094 people with the main setting. Map C had the highest coverage and occurrence and map D the lowest coverage. The Koenig maps explained a median of 58.6% of the variance at GFP peaks (IQR 49.7% to 64.3%); with all-sample fitting the median GEV was 48.7%. With the main setting, a median of 100% of samples was assigned to a map; one recording had a single map covering more than 90% of its samples.
 
-TABLE: Table 3. Microstate measures, main setting (MICROSTATELAB default, Koenig 2002 maps, 19 electrodes, n = 2,094)
+TABLE: **Table 3** Microstate measures, main setting (MICROSTATELAB default, Koenig 2002 maps, 19 electrodes, n = 2,094)
 | Map | Duration, ms | Occurrence, per s | Coverage, % |
 |---|---|---|---|
 | A | 64.0 [58.2, 72.2] | 3.71 [3.23, 4.27] | 24.4 [21.1, 27.8] |
@@ -136,11 +152,11 @@ NOTE: Median [IQR], all groups pooled. Durations follow the MICROSTATELAB defini
 
 ## 3.4 Repeat visits
 
-Between two visits, agreement was moderate for 9 of the 12 measures and poor (ICC 0.45 to 0.48) for durations of maps C and D and occurrence of map C (Table 4, Figure 1). ICC values ranged from 0.45 to 0.66. Values in people with epilepsy (0.44 to 0.65) were close to those in people with normal EEG (0.32 to 0.67), with overlapping confidence intervals for every measure. In the 34 TUEP people without epilepsy, intervals were wide (lower limits down to -0.40) and estimates are uncertain.
+Between two visits, agreement was moderate for 9 of the 12 measures and poor (ICC 0.45 to 0.48) for durations of maps C and D and occurrence of map C (Table 4, Fig. 1). ICC values ranged from 0.45 to 0.66. Values in people with epilepsy (0.44 to 0.65) were close to those in people with normal EEG (0.32 to 0.67), with overlapping confidence intervals for every measure. In the 34 TUEP people without epilepsy, intervals were wide (lower limits down to -0.40) and estimates are uncertain.
 
 Within the same recording, agreement between minutes 0 to 7 and 7 to 14 was good to excellent for every measure (0.86 to 0.97; Table 4). Agreement between visits in the same calendar year (n = 175) ranged from 0.41 to 0.71; for visits at least a year apart (n = 97) it ranged from 0.24 to 0.56, with the largest drops for durations of maps A and B and coverage of maps B and C. With 10 electrodes, agreement between visits (0.44 to 0.64) was similar to that with 19.
 
-TABLE: Table 4. Agreement, ICC(2,1), between two visits and within one recording
+TABLE: **Table 4** Agreement, ICC(2,1), between two visits and within one recording
 | Measure | Visits, all (n = 325) | Visits, normal EEG (n = 92) | Visits, epilepsy (n = 199) | Same recording, 0-7 vs 7-14 min (n = 2,029) |
 |---|---|---|---|---|
 | Duration A | 0.51 [0.37, 0.62] | 0.54 [0.50, 0.71] | 0.47 [0.30, 0.63] | 0.88 |
@@ -157,7 +173,7 @@ TABLE: Table 4. Agreement, ICC(2,1), between two visits and within one recording
 | Coverage D | 0.63 [0.57, 0.69] | 0.58 [0.42, 0.70] | 0.62 [0.52, 0.70] | 0.90 |
 NOTE: ICC [95% bootstrap interval]. Epilepsy: TUEP epilepsy and TUSZ. Main setting, Koenig maps, 19 electrodes.
 
-FIGURE: fig1.png | Figure 1. Agreement of each measure within one recording (minutes 0 to 7 vs 7 to 14) and between two hospital visits. Bars show 95% bootstrap intervals for all visit pairs. Shaded bands mark the interpretation scale of Koo and Li (2016).
+FIGURE: Fig1.png | **Fig. 1** Agreement, ICC(2,1), of each measure within one recording (circles: minutes 0 to 7 vs 7 to 14, n = 2,029) and between two hospital visits (squares: all 325 people, with 95% bootstrap intervals; triangles: 97 people whose visits were a year or more apart). Shaded bands mark the interpretation scale of Koo and Li (2016)
 
 ## 3.5 Controls
 
@@ -167,7 +183,7 @@ Individual alpha peak frequency had an ICC of 0.44 (95% interval 0.33 to 0.55) b
 
 The two visits used the same montage in 288 people and different montages in 37. Agreement was similar in the two groups and was not consistently higher with the same montage (Table 5). No recording file appeared in both visits of any person.
 
-TABLE: Table 5. Agreement between visits by recording montage
+TABLE: **Table 5** Agreement between visits by recording montage
 | Measure | Same montage (n = 288) | Different montage (n = 37) |
 |---|---|---|
 | Duration A | 0.51 | 0.46 |
@@ -186,15 +202,15 @@ NOTE: ICC(2,1). Montage of the first recording of each visit.
 
 ## 3.6 Recording length
 
-The first 2 minutes reproduced the 14-minute values with an ICC of at least 0.89 for every measure, and the first 7 minutes with at least 0.96 (Figure 2). In two separate pieces of the same recording, the median ICC rose from 0.86 for 1-minute pieces to 0.90 for 3-minute pieces and then fell to 0.88 for 5- and 7-minute pieces. Longer pieces lie further apart in time, so changes during the recording reduce their agreement even as each piece becomes more precise.
+The first 2 minutes reproduced the 14-minute values with an ICC of at least 0.89 for every measure, and the first 7 minutes with at least 0.96 (Fig. 2). In two separate pieces of the same recording, the median ICC rose from 0.86 for 1-minute pieces to 0.90 for 3-minute pieces and then fell to 0.88 for 5- and 7-minute pieces. Longer pieces lie further apart in time, so changes during the recording reduce their agreement even as each piece becomes more precise.
 
 At 3 minutes, the ICC for duration of map C was 0.01, both against 14 minutes and between pieces. A single recording caused this (post hoc): in its first 3 minutes only 38 seconds of clean EEG remained in short runs, and one segment of map C lasted 19 seconds. Without this recording the ICC was 0.91. As planned, the recording was not removed from the tables.
 
-FIGURE: fig2.png | Figure 2. Agreement between the first k minutes and all 14 minutes, and between two separate k-minute pieces of the same recording. Lines show the median of the 12 measures; bands show their interquartile range.
+FIGURE: Fig2.png | **Fig. 2** Agreement between the first k minutes and all 14 minutes (circles), and between two separate k-minute pieces of the same recording (squares), in 2,029 to 2,089 recordings. Lines show the median ICC of the 12 measures and bands their interquartile range. The dashed line marks the lower limit of good agreement. At 3 minutes, one fragmented recording lowers the ICC of map C duration to about 0 (Section 3.6)
 
 ## 3.7 Number of electrodes
 
-Agreement between 10 and 19 electrodes ranged from 0.26 to 0.91 (Table 6, Figure 3). Duration of map A agreed best (0.91). With 10 electrodes, coverage and occurrence of maps A and B were higher and those of map C lower; coverage of map C was on average 8.3 percentage points lower, with 95% limits of agreement from -23.8 to 7.3 points.
+Agreement between 10 and 19 electrodes ranged from 0.26 to 0.91 (Table 6, Fig. 3). Duration of map A agreed best (0.91). With 10 electrodes, coverage and occurrence of maps A and B were higher and those of map C lower; coverage of map C was on average 8.3 percentage points lower, with 95% limits of agreement from -23.8 to 7.3 points.
 
 ## 3.8 Template maps
 
@@ -204,7 +220,7 @@ The study maps matched Koenig maps C, A, B and D with absolute spatial correlati
 
 Peak fitting and all-sample fitting with smoothing gave nearly the same coverage (ICC 0.93 to 0.98) but different durations (0.32 to 0.62) and occurrences (0.26 to 0.36) (Table 6).
 
-TABLE: Table 6. Agreement between analysis choices (n = 2,094)
+TABLE: **Table 6** Agreement between analysis choices (n = 2,094)
 | Measure | 10 vs 19 electrodes: ICC | 10 minus 19: mean difference [95% limits] | Koenig vs study maps: ICC | Peak vs all-sample fitting: ICC |
 |---|---|---|---|---|
 | Duration A | 0.91 | 4.9 ms [-5.7, 15.5] | 0.88 | 0.35 |
@@ -221,15 +237,60 @@ TABLE: Table 6. Agreement between analysis choices (n = 2,094)
 | Coverage D | 0.53 | -2.7 % [-15.0, 9.7] | 0.28 | 0.98 |
 NOTE: Coverage differences in percentage points. Study maps are labelled by the Koenig map they match best.
 
-FIGURE: fig3.png | Figure 3. Agreement of each measure between analysis choices in 2,094 recordings: 10 vs 19 electrodes, Koenig 2002 maps vs maps fitted to clinical data, and fitting at GFP peaks vs at all samples.
+FIGURE: Fig3.png | **Fig. 3** Agreement of each measure between analysis choices in 2,094 recordings: 10 vs 19 electrodes (circles), Koenig 2002 maps vs maps fitted to clinical data (squares), and fitting at GFP peaks vs at all samples with smoothing (triangles). Shaded bands mark the interpretation scale of Koo and Li (2016)
 
 ## 3.10 Vigilance
 
 The median alpha/theta ratio was 1.57 (IQR 0.67 to 3.57). Higher values, meaning more alert EEG, went with shorter durations (Spearman rho -0.39 for map A, -0.34 for B, -0.25 for C and -0.06 for D) and with higher occurrence, most clearly for map D (rho 0.40). Coverage of map D rose (0.31) and coverage of map A fell (-0.26) with higher values. Between visits, the change in the ratio correlated with the change in duration (rho -0.23 to -0.35) and occurrence (0.22 to 0.27), while changes in coverage were almost unrelated to it (|rho| at most 0.10).
 
+## 3.11 Vigilance and the change between visits
+
+Changes in the vigilance index explained 7% to 16% of the change in durations between visits, 10% to 12% of the change in occurrence and at most 2% of the change in coverage (Table 7). The index itself was moderately stable between visits (ICC 0.68). The planned correction did not raise agreement: it changed the ICC by -0.08 to 0.02 and lowered it for durations of maps A to C, occurrence of map D and, slightly, coverage of maps B and D, with intervals of the change excluding zero. People with higher alpha/theta ratios had shorter durations at both visits, so subtracting the index also removed stable differences between people. The post hoc correction within each person raised agreement by at most 0.05 (largest for durations of maps A and B and occurrence of maps C and D), and all intervals overlapped the uncorrected values. Correction lowered the agreement of alpha peak frequency from 0.44 to 0.22, as expected for a measure that is partly built from the same alpha power.
+
+TABLE: **Table 7** Vigilance and agreement between visits (n = 325)
+| Measure | Change explained by change in vigilance, R^2^ | ICC, uncorrected | ICC, corrected (planned) | ICC, corrected within person (post hoc) |
+|---|---|---|---|---|
+| Duration A | 0.14 | 0.51 | 0.43 [0.29, 0.58] | 0.56 [0.44, 0.67] |
+| Duration B | 0.16 | 0.59 | 0.54 [0.38, 0.67] | 0.64 [0.50, 0.74] |
+| Duration C | 0.08 | 0.45 | 0.37 [0.24, 0.54] | 0.47 [0.36, 0.61] |
+| Duration D | 0.07 | 0.45 | 0.47 [0.35, 0.59] | 0.47 [0.34, 0.59] |
+| Occurrence A | 0.10 | 0.59 | 0.58 [0.48, 0.67] | 0.62 [0.52, 0.69] |
+| Occurrence B | 0.10 | 0.56 | 0.56 [0.44, 0.66] | 0.59 [0.48, 0.68] |
+| Occurrence C | 0.12 | 0.48 | 0.48 [0.36, 0.59] | 0.52 [0.40, 0.63] |
+| Occurrence D | 0.12 | 0.64 | 0.57 [0.46, 0.67] | 0.68 [0.59, 0.75] |
+| Coverage A | 0.01 | 0.58 | 0.57 [0.46, 0.65] | 0.58 [0.47, 0.66] |
+| Coverage B | 0.02 | 0.66 | 0.64 [0.55, 0.72] | 0.66 [0.57, 0.73] |
+| Coverage C | 0.01 | 0.52 | 0.52 [0.45, 0.60] | 0.51 [0.43, 0.59] |
+| Coverage D | 0.01 | 0.63 | 0.60 [0.54, 0.67] | 0.63 [0.57, 0.69] |
+| Alpha peak frequency | 0.20 | 0.44 | 0.22 [0.05, 0.38] | not computed |
+NOTE: Vigilance index: log of the posterior alpha/theta power ratio. R^2^: share of the variance of the change between visits explained by the change in the index. Planned correction: values corrected toward the mean index of all visits; within-person correction: toward each person's own mean index. ICC [95% interval from 1,000 resamples of people]; the slope was cross-fitted in 10 folds.
+
+## 3.12 Smallest detectable change and sample size
+
+Between visits, the smallest detectable change ranged from 40% to 71% of the median (Table 8, Fig. 4). For duration of map C, a change of 49 ms, against a median of 70 ms, was needed before a change in one person exceeded measurement variation. Within one recording the smallest detectable change was 20% to 34% of the median. To detect a group change of 10% of the median, a paired design would need 34 to 103 people, and 34 to 97 after the vigilance correction; a comparison of two independent groups would need 88 to 230 people per group. Coverage of maps A and B and occurrence of maps A and B needed the fewest people, and duration of map C and coverage of map D the most.
+
+TABLE: **Table 8** Smallest detectable change and sample size for a change of 10% of the median
+| Measure | Median, visit 1 | SEM | SDC between visits (% of median) | SDC within recording (% of median) | n, paired | n, paired, vigilance-corrected | n per group, two groups |
+|---|---|---|---|---|---|---|---|
+| Duration A | 69.8 ms | 14.3 | 39.8 (57%) | 15.8 (23%) | 67 | 58 | 169 |
+| Duration B | 67.2 ms | 14.4 | 39.8 (59%) | 13.5 (20%) | 72 | 61 | 192 |
+| Duration C | 69.8 ms | 17.8 | 49.4 (71%) | 20.1 (29%) | 103 | 97 | 160 |
+| Duration D | 61.7 ms | 13.0 | 36.1 (59%) | 16.4 (27%) | 70 | 66 | 132 |
+| Occurrence A | 3.52 /s | 0.54 | 1.51 (43%) | 0.82 (23%) | 38 | 34 | 94 |
+| Occurrence B | 3.60 /s | 0.56 | 1.56 (43%) | 0.83 (23%) | 39 | 35 | 93 |
+| Occurrence C | 3.86 /s | 0.75 | 2.09 (54%) | 0.86 (22%) | 60 | 54 | 129 |
+| Occurrence D | 3.31 /s | 0.64 | 1.77 (53%) | 0.79 (24%) | 58 | 52 | 171 |
+| Coverage A | 25.4 % | 3.7 | 10.3 (41%) | 5.4 (21%) | 34 | 34 | 88 |
+| Coverage B | 24.4 % | 3.7 | 10.4 (42%) | 5.6 (23%) | 37 | 37 | 117 |
+| Coverage C | 27.6 % | 5.1 | 14.0 (51%) | 7.2 (26%) | 53 | 54 | 103 |
+| Coverage D | 19.6 % | 4.6 | 12.6 (64%) | 6.7 (34%) | 85 | 85 | 230 |
+NOTE: SEM and SDC (smallest detectable change at 95% confidence) in the units of the median; coverage in percentage points. Between visits: 325 people; within recording: minutes 0 to 7 vs 7 to 14 in 2,029 people. Sample sizes for a two-sided alpha of 0.05 and power of 0.80. Main setting, Koenig maps, 19 electrodes.
+
+FIGURE: Fig4.png | **Fig. 4** Smallest detectable change at 95% confidence, as a percentage of the median, within one recording (circles: minutes 0 to 7 vs 7 to 14, n = 2,029) and between two hospital visits (squares, n = 325)
+
 # 4. Discussion
 
-In routine hospital EEG, microstate measures computed with the reference software and its default settings were precise within a recording and moderately stable between visits. Two halves of one recording agreed with ICC values between 0.86 and 0.97. Two visits agreed with ICC values between 0.45 and 0.66, in people with normal EEG and in people with epilepsy alike. Two minutes of EEG were enough to reproduce the 14-minute values closely. Electrode number, template maps and fitting method changed some measures substantially.
+In routine hospital EEG, microstate measures computed with the reference software and its default settings were precise within a recording and moderately stable between visits. Two halves of one recording agreed with ICC values between 0.86 and 0.97. Two visits agreed with ICC values between 0.45 and 0.66, in people with normal EEG and in people with epilepsy alike. Two minutes of EEG were enough to reproduce the 14-minute values closely. A vigilance index explained only a small part of the change between visits. A change in a single patient had to exceed about half of the median before it could be told apart from measurement variation, while group studies of a 10% change need a few dozen to a few hundred people. Electrode number, template maps and fitting method changed some measures substantially.
 
 ## 4.1 Precision within a recording
 
@@ -237,49 +298,58 @@ The within-recording agreement is in the range that Kleinert et al. (2024) repor
 
 ## 4.2 Stability between visits
 
-Agreement between visits was clearly lower than within a recording. Three findings indicate that this reflects real differences between the visits more than measurement error. First, the shuffle control gave values near zero, so the method does not create agreement where none exists, and the observed values are far above chance. Second, alpha peak frequency, which is stable over years in healthy adults (Grandy et al. 2013), reached an ICC of only 0.44 between the same visits. In 29% of visits the spectral maximum lay at the lower edge of the search range, a sign of slow or drowsy EEG without a clear alpha peak. When a standard EEG trait changes this much between visits, the state of the patient on the day of recording must vary considerably. Third, changes in vigilance between visits went with changes in duration and occurrence, and agreement fell further when visits were a year or more apart. Patients return to hospital for clinical reasons, often with a different medication, disease activity or level of alertness, and microstate durations are known to lengthen with drowsiness and sleep (Brodbeck et al. 2012).
+Agreement between visits was clearly lower than within a recording. Since two halves of one recording agree closely, sampling noise within a session explains little of this drop; the visits themselves differ. The shuffle control gave values near zero, so the method does not create agreement where none exists. Alpha peak frequency, which is stable over years in healthy adults (Grandy et al. 2013), reached an ICC of only 0.44 between the same visits. In 29% of visits the spectral maximum lay at the lower edge of the search range, a sign of slow or drowsy EEG without a clear alpha peak. When a standard EEG trait changes this much between visits, the patient's condition on the day of recording must vary considerably. Agreement also fell when visits were a year or more apart.
+
+We expected vigilance to account for much of this variation, because microstate durations lengthen with drowsiness and sleep (Brodbeck et al. 2012) and because the vigilance index correlated with duration in our data. It accounted for little. Changes in the index explained at most 16% of the change in any measure, and correction within each person raised agreement by at most 0.05. Two points temper this result. The index is crude: it mixes drowsiness with eye opening and summarises a whole recording in one number, so it may underestimate the role of vigilance. And the index was itself moderately stable (ICC 0.68), with its stable part tied to stable differences in duration between people. Correcting toward the mean of all visits, as planned, therefore removed some real differences between people and lowered agreement. Other factors that differ between hospital visits remain open: medication, disease activity, time since the last seizure, time of day and the reason for the visit. Differences in recording equipment are unlikely to be the main cause, since agreement was similar with the same and with different montages.
 
 Agreement in people with epilepsy was not lower than in people with normal EEG. This matters for studies that use microstates in epilepsy (Ricci et al. 2022), because it suggests that the measures are no less stable in this group, although the absolute level of stability between visits is modest in both.
 
-## 4.3 Analysis choices
+## 4.3 What size of change can be trusted
+
+The smallest detectable change puts the ICC into units that a clinician can use. Between two hospital visits, a measure had to change by 40% to 71% of its median before a change in one person exceeded measurement variation; for duration of map C this was about 49 ms. Changes of this size are far larger than the group differences usually reported in clinical microstate studies (Tarailis et al. 2024). A change in one patient's microstate values between two routine EEGs, for example after starting a drug, should therefore not be read as an effect of treatment unless it is larger than the values in Table 8. Within one recording, the smallest detectable change was about half as large, so designs that compare conditions within one session can detect smaller effects than designs that compare sessions.
+
+For groups the picture is better. A paired study of a 10% change, such as a before-and-after drug study (Ricci et al. 2022), would need about 35 to 100 people, depending on the measure; a comparison of two groups would need about 90 to 230 per group. Coverage and occurrence of maps A and B need the fewest people. The vigilance correction reduced the paired sample sizes by up to 15% for durations. Visits in our data were often months or years apart, and agreement was higher for visits within the same year, so for the shorter intervals of most drug studies these numbers are probably conservative.
+
+## 4.4 Analysis choices
 
 The tools gave identical labels when given the same data, maps and settings, which supports pooling or comparing results across software when settings are matched. They differ in definitions, however. MICROSTATELAB computes duration as one sample shorter than Pycrostates and divides occurrence by the summed segment duration, so its durations are shorter and its occurrences higher, by an amount that depends on the sampling rate and segment length. Published values from different tools are therefore not directly comparable unless these definitions are taken into account.
 
 The choice of fitting method mattered more. Peak fitting and all-sample fitting gave nearly identical coverage but different durations and occurrences, because the two methods split the same time into segments differently. Coverage is the measure least affected by this choice. Template choice also changed results, most for maps C and D. Map D of the clinical maps matched the Koenig map D poorly (r = 0.50), and results for map D should be interpreted with care when the maps are not the same as those used in other studies. Reducing the electrodes from 19 to 10 shifted coverage between maps A, B and C, in line with the loss of consistency below about 20 electrodes reported by Zhang et al. (2021). Data recorded with different numbers of electrodes should not be pooled without accounting for this.
 
-## 4.4 Recommendations
+## 4.5 Recommendations
 
-From these results we suggest the following for microstate studies of clinical EEG: (1) state the software, version, fitting method, smoothing and template maps, and keep them fixed; (2) report how duration and occurrence are defined; (3) use at least 2 minutes, and preferably 5 or more, of clean EEG; (4) adjust group comparisons for vigilance, for example with a posterior alpha/theta ratio; (5) do not pool recordings with different numbers of electrodes; (6) treat single-recording values as measures of the patient's state at the time of recording, more than as a fixed trait; and (7) flag recordings in which one map covers most of the samples.
+From these results we suggest the following for microstate studies of clinical EEG: (1) state the software, version, fitting method, smoothing and template maps, and keep them fixed; (2) report how duration and occurrence are defined; (3) use at least 2 minutes, and preferably 5 or more, of clean EEG; (4) record a vigilance index, such as a posterior alpha/theta ratio, and report results with and without it; in repeated designs, correct within each person, because correcting toward a group mean also removes stable differences between people; (5) do not pool recordings with different numbers of electrodes; (6) do not interpret a change in one patient that is smaller than the smallest detectable change (Table 8); (7) plan sample sizes from between-visit variation, not from within-session reliability; and (8) flag recordings in which one map covers most of the samples.
 
-## 4.5 Limitations
+## 4.6 Limitations
 
-The time between visits is known only in calendar years and was missing for 53 people, and the reasons for the second visit are unknown. Eye state was not available, so the alpha/theta ratio mixes drowsiness and eye opening. The repeat-visit group is a selected group of people who returned to the same hospital. The group of people without epilepsy in TUEP was small. All recordings came from one hospital and one family of recording systems; the 10-electrode results came from reducing 19-electrode recordings, not from recordings made with 10 electrodes. Transition probabilities, which earlier studies found less reliable (Antonova et al. 2022; Kleinert et al. 2024), were not analysed. The positive control did not behave as expected; this is informative about the visits, but it means that we have no independent measure that was stable in this group. Finally, the main analysis used the four Koenig maps; studies with more maps or individually fitted maps may give different results.
+The time between visits is known only in calendar years and was missing for 53 people, and the reasons for the second visit are unknown. Eye state was not available, so the alpha/theta ratio mixes drowsiness and eye opening. The repeat-visit group is a selected group of people who returned to the same hospital. The group of people without epilepsy in TUEP was small. All recordings came from one hospital and one family of recording systems; the 10-electrode results came from reducing 19-electrode recordings, not from recordings made with 10 electrodes. Transition probabilities, which earlier studies found less reliable (Antonova et al. 2022; Kleinert et al. 2024), were not analysed. The positive control did not behave as expected; this is informative about the visits, but it means that we have no independent measure that was stable in this group. Questions 8 and 9 were added after the first results were seen, and the within-person vigilance correction was not planned. The sample sizes rest on normal approximations and on the variation between visits in this group, whose visits were often far apart. Finally, the main analysis used the four Koenig maps; studies with more maps or individually fitted maps may give different results.
 
 # 5. Conclusions
 
-EEG microstate measures can be measured precisely in routine clinical EEG, including EEG from people with epilepsy, with 2 minutes of clean data and the reference software at its default settings. Between hospital visits they are only moderately stable, to about the same degree as alpha peak frequency, which points to changes in the patient's state between visits. Microstate measures from clinical EEG are suited to group comparisons when settings are fixed and vigilance is taken into account. Single values describe the state of a patient during one recording.
+EEG microstate measures can be measured precisely in routine clinical EEG, including EEG from people with epilepsy, with 2 minutes of clean data and the reference software at its default settings. Between hospital visits they are only moderately stable, to about the same degree as alpha peak frequency, and a simple vigilance index explains only a small part of the difference. A change in one patient must be large, about half of the median, before it can be trusted, while group studies of a 10% change need a few dozen to a few hundred people. Microstate measures from clinical EEG are suited to group studies with fixed and reported settings, and not to the follow-up of single patients.
 
-# Declarations
+# Statements and Declarations
+
+**Competing interests.** [Authors to confirm or edit: The authors have no relevant financial or non-financial interests to disclose.]
+
+**Funding.** [Authors to confirm or edit: The authors declare that no funds, grants, or other support were received during the preparation of this manuscript.]
+
+**Author contributions.** [Authors to complete, for example: Conceptualization: Mohammed T. AlQarni; Methodology: Mohammed T. AlQarni, Nawaf Alghamdi; Software and formal analysis: ...; Writing, original draft: ...; Writing, review and editing: Mohammed T. AlQarni, Nawaf Alghamdi. All authors read and approved the final manuscript.]
+
+**Ethics approval.** This study used only de-identified EEG data that are publicly available to researchers under a data use agreement, and did not involve contact with patients. [Authors to add the decision of the Institutional Review Board of Imam Abdulrahman Bin Faisal University, with its reference number, or the exemption that applies.]
+
+**Consent to participate.** Not applicable; the data were collected during routine clinical care and released in de-identified form by the data provider.
 
 **Data availability.** The EEG data are available from the Neural Engineering Data Consortium, Temple University (https://isip.piconepress.com/projects/nedc/), under its data use agreement. Group-level results are given in the tables. Per-person results cannot be shared under the data use agreement.
 
-**Code availability.** The analysis plan and code are available at https://github.com/Mohammed-T-AlQarni/Neurostate-Papers.
-
-**Funding.** [To be completed by the authors.]
-
-**Competing interests.** [To be completed by the authors.]
-
-**Author contributions.** [To be completed by the authors, for example using the CRediT roles: conceptualization, methodology, software, formal analysis, writing of the original draft, review and editing, supervision.]
-
-**Use of AI tools.** [To be completed by the authors. Most journals require a statement. Suggested wording: An AI assistant (Claude, Anthropic) was used to write analysis code and to draft the text. The authors checked the code, the results and the text and take full responsibility for the content.]
-
-**Acknowledgements.** We thank the Neural Engineering Data Consortium at Temple University for making the TUH EEG corpora available, and the developers of MICROSTATELAB, Pycrostates, MNE-Python, EEGLAB and GNU Octave.
+**Code availability.** The analysis plan, its amendments with checksums, and all analysis and figure code are available at https://github.com/Mohammed-T-AlQarni/Neurostate-Papers.
 
 # References
 
-REF: Antonova E, Holding M, Suen HC, Sumich A, Maex R, Nehaniv C (2022) EEG microstates: functional significance and short-term test-retest reliability. Neuroimage: Reports 2:100089. https://doi.org/10.1016/j.ynirp.2022.100089
+REF: Antonova E, Holding M, Suen HC, Sumich A, Maex R, Nehaniv C (2022) EEG microstates: functional significance and short-term test-retest reliability. Neuroimage Rep 2:100089. https://doi.org/10.1016/j.ynirp.2022.100089
 REF: Bland JM, Altman DG (1986) Statistical methods for assessing agreement between two methods of clinical measurement. Lancet 1:307-310
 REF: Brodbeck V, Kuhn A, von Wegner F, Morzelewski A, Tagliazucchi E, Borisov S, Michel CM, Laufs H (2012) EEG microstates of wakefulness and NREM sleep. NeuroImage 62:2129-2139. https://doi.org/10.1016/j.neuroimage.2012.05.060
+REF: de Vet HCW, Terwee CB, Knol DL, Bouter LM (2006) When to use agreement versus reliability measures. J Clin Epidemiol 59:1033-1039. https://doi.org/10.1016/j.jclinepi.2005.10.015
 REF: Delorme A, Makeig S (2004) EEGLAB: an open source toolbox for analysis of single-trial EEG dynamics including independent component analysis. J Neurosci Methods 134:9-21. https://doi.org/10.1016/j.jneumeth.2003.10.009
 REF: Eaton JW, Bateman D, Hauberg S, Wehbring R (2025) GNU Octave: a high-level interactive language for numerical computations. https://octave.org/doc/latest/
 REF: Férat V, Scheltienne M, Brunet D, Ros T, Michel C (2022) Pycrostates: a Python library to study EEG microstates. J Open Source Softw 7:4564. https://doi.org/10.21105/joss.04564
@@ -304,4 +374,5 @@ REF: Shah V, von Weltin E, Lopez S, McHugh JR, Veloso L, Golmohammadi M, Obeid I
 REF: Shrout PE, Fleiss JL (1979) Intraclass correlations: uses in assessing rater reliability. Psychol Bull 86:420-428. https://doi.org/10.1037/0033-2909.86.2.420
 REF: Tarailis P, Koenig T, Michel CM, Griškova-Bulanova I (2024) The functional aspects of resting EEG microstates: a systematic review. Brain Topogr 37:181-217. https://doi.org/10.1007/s10548-023-00958-9
 REF: Veloso L, McHugh J, von Weltin E, Lopez S, Obeid I, Picone J (2017) Big data resources for EEGs: enabling deep learning research. In: IEEE Signal Processing in Medicine and Biology Symposium (SPMB), Philadelphia, pp 1-3. https://doi.org/10.1109/SPMB.2017.8257044
+REF: Weir JP (2005) Quantifying test-retest reliability using the intraclass correlation coefficient and the SEM. J Strength Cond Res 19:231-240. https://doi.org/10.1519/15184.1
 REF: Zhang K, Shi W, Wang C, Li Y, Liu Z, Liu T, Li J, Yan X, Wang Q, Cao Z, Wang G (2021) Reliability of EEG microstate analysis at different electrode densities during propofol-induced transitions of brain states. NeuroImage 231:117861. https://doi.org/10.1016/j.neuroimage.2021.117861

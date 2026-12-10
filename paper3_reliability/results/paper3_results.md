@@ -360,3 +360,63 @@ People with a recording file in both visits: 0 of 325.
    7-13 Hz centre of gravity. A well-known stable EEG feature is only moderately stable between these clinical
    visits, in the same range as the microstate measures (0.45-0.65), while the within-recording halves give
    0.86-0.97.
+
+## Amendment 4 (computed after the amendment was pushed, commit 774f7f4)
+
+### Q8. State vs trait: vigilance-adjusted agreement between visits (n = 325)
+
+Slope and R2: change in the measure regressed on change in log alpha/theta. Adjusted ICC: within-person vigilance correction, 10-fold cross-fitted; 95% intervals from 1,000 person resamples.
+
+| measure | slope_per_log_unit | R2_change | ICC | ICC_adjusted | adj_lo95 | adj_hi95 | gain | gain_lo95 | gain_hi95 |
+|---|---|---|---|---|---|---|---|---|---|
+| duration_ms_A | -9.125 | 0.144 | 0.507 | 0.427 | 0.292 | 0.577 | -0.081 | -0.119 | -0.021 |
+| duration_ms_B | -9.753 | 0.164 | 0.587 | 0.536 | 0.383 | 0.671 | -0.051 | -0.092 | -0.001 |
+| duration_ms_C | -8.257 | 0.076 | 0.448 | 0.366 | 0.245 | 0.538 | -0.082 | -0.108 | -0.023 |
+| duration_ms_D | -5.715 | 0.069 | 0.447 | 0.471 | 0.352 | 0.586 | 0.024 | -0.019 | 0.107 |
+| occurrence_A | 0.291 | 0.102 | 0.588 | 0.584 | 0.482 | 0.670 | -0.004 | -0.035 | 0.049 |
+| occurrence_B | 0.291 | 0.096 | 0.555 | 0.557 | 0.443 | 0.656 | 0.001 | -0.034 | 0.059 |
+| occurrence_C | 0.447 | 0.125 | 0.475 | 0.479 | 0.356 | 0.591 | 0.005 | -0.047 | 0.097 |
+| occurrence_D | 0.370 | 0.120 | 0.641 | 0.573 | 0.457 | 0.669 | -0.068 | -0.101 | -0.033 |
+| coverage_A | -0.574 | 0.008 | 0.577 | 0.568 | 0.457 | 0.654 | -0.009 | -0.018 | 0.009 |
+| coverage_B | -0.905 | 0.021 | 0.655 | 0.643 | 0.552 | 0.722 | -0.012 | -0.021 | -0.000 |
+| coverage_C | 0.613 | 0.005 | 0.515 | 0.523 | 0.449 | 0.602 | 0.008 | -0.007 | 0.053 |
+| coverage_D | 0.865 | 0.013 | 0.630 | 0.603 | 0.539 | 0.669 | -0.027 | -0.049 | -0.004 |
+| alpha_peak_Hz | 0.873 | 0.195 | 0.441 | 0.217 | 0.054 | 0.380 | -0.224 | -0.309 | -0.131 |
+
+### Q9. Smallest real change and sample sizes
+
+SEM = SD of visit differences / sqrt 2; MDC95 = 1.96 * sqrt 2 * SEM. Sample sizes for a change of 10% of the visit-1 median, alpha 0.05 two-sided, power 0.80.
+
+| measure | median_v1 | SEM | MDC95 | MDC95_pct | MDC95_same_recording | MDC95_same_recording_pct | n_paired_10pct | n_paired_10pct_adjusted | n_per_group_10pct |
+|---|---|---|---|---|---|---|---|---|---|
+| duration_ms_A | 69.78 | 14.35 | 39.78 | 57.00 | 15.78 | 22.61 | 67 | 58 | 169 |
+| duration_ms_B | 67.18 | 14.36 | 39.81 | 59.25 | 13.52 | 20.12 | 72 | 61 | 192 |
+| duration_ms_C | 69.84 | 17.82 | 49.38 | 70.71 | 20.12 | 28.81 | 103 | 97 | 160 |
+| duration_ms_D | 61.66 | 13.02 | 36.08 | 58.51 | 16.43 | 26.64 | 70 | 66 | 132 |
+| occurrence_A | 3.52 | 0.54 | 1.51 | 42.83 | 0.82 | 23.23 | 38 | 34 | 94 |
+| occurrence_B | 3.60 | 0.56 | 1.56 | 43.25 | 0.83 | 23.09 | 39 | 35 | 93 |
+| occurrence_C | 3.86 | 0.75 | 2.09 | 54.18 | 0.86 | 22.35 | 60 | 54 | 129 |
+| occurrence_D | 3.31 | 0.64 | 1.77 | 53.30 | 0.79 | 23.83 | 58 | 52 | 171 |
+| coverage_A | 25.41 | 3.71 | 10.29 | 40.51 | 5.39 | 21.22 | 34 | 34 | 88 |
+| coverage_B | 24.42 | 3.74 | 10.37 | 42.45 | 5.58 | 22.85 | 37 | 37 | 117 |
+| coverage_C | 27.62 | 5.06 | 14.02 | 50.78 | 7.20 | 26.07 | 53 | 54 | 103 |
+| coverage_D | 19.62 | 4.55 | 12.62 | 64.33 | 6.71 | 34.20 | 85 | 85 | 230 |
+
+### Q8 post hoc: person-centred vigilance correction (not in the plan)
+
+The planned correction subtracts b * (v - grand mean), which also removes stable between-person differences linked to vigilance. Post hoc, after seeing Q8: x_adj = x - b * (v - person's mean v), b cross-fitted as planned. Vigilance index itself, ICC between visits: 0.676.
+
+| measure | ICC | ICC_person_centred | lo95 | hi95 |
+|---|---|---|---|---|
+| duration_ms_A | 0.507 | 0.559 | 0.438 | 0.673 |
+| duration_ms_B | 0.587 | 0.639 | 0.504 | 0.742 |
+| duration_ms_C | 0.448 | 0.473 | 0.360 | 0.609 |
+| duration_ms_D | 0.447 | 0.472 | 0.343 | 0.590 |
+| occurrence_A | 0.588 | 0.618 | 0.520 | 0.694 |
+| occurrence_B | 0.555 | 0.586 | 0.482 | 0.680 |
+| occurrence_C | 0.475 | 0.521 | 0.397 | 0.631 |
+| occurrence_D | 0.641 | 0.675 | 0.589 | 0.750 |
+| coverage_A | 0.577 | 0.578 | 0.468 | 0.660 |
+| coverage_B | 0.655 | 0.659 | 0.572 | 0.730 |
+| coverage_C | 0.515 | 0.511 | 0.431 | 0.593 |
+| coverage_D | 0.630 | 0.633 | 0.573 | 0.693 |

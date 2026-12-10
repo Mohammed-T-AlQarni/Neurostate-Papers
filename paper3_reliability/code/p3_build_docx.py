@@ -89,7 +89,7 @@ def cell_borders(table):
 
 
 def add_table(doc, caption, rows, note):
-    p = para(doc, caption, size=11, bold=True, space_after=4, line=1.0)
+    p = para(doc, caption, size=11, space_after=4, line=1.0)
     p.paragraph_format.keep_with_next = True
     hdr = [c.strip() for c in rows[0].strip("|").split("|")]
     body = [[c.strip() for c in r.strip("|").split("|")] for r in rows[2:]]
@@ -100,14 +100,12 @@ def add_table(doc, caption, rows, note):
     for j, h in enumerate(hdr):
         c = t.rows[0].cells[j]
         c.text = ""
-        r = c.paragraphs[0].add_run(h)
-        set_font(r, size, bold=True)
+        add_runs(c.paragraphs[0], h, size, bold=True)
     for i, row in enumerate(body, 1):
         for j, v in enumerate(row):
             c = t.rows[i].cells[j]
             c.text = ""
-            r = c.paragraphs[0].add_run(v)
-            set_font(r, size)
+            add_runs(c.paragraphs[0], v, size)
     for k, row in enumerate(t.rows):
         trPr = row._tr.get_or_add_trPr()
         cs = OxmlElement("w:cantSplit")
@@ -140,21 +138,8 @@ def add_figure(doc, file, legend):
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.keep_with_next = True
-    p.add_run().add_picture(str(FIG / file), width=Cm(11 if file != "fig2.png" else 14))
-    lp = para(doc, legend, size=10, space_after=12, line=1.0)
-    lp.runs[0].bold = False
-    # bold "Figure N." label
-    first = lp.runs[0]
-    m = re.match(r"(Figure \d+\.)(.*)", first.text, re.S)
-    if m:
-        first.text = m.group(2)
-        lab = lp.runs[0]._element
-        r = OxmlElement("w:r")
-        lp._p.insert(lp._p.index(lab), r)
-        from docx.text.run import Run
-        rr = Run(r, lp)
-        rr.text = m.group(1)
-        set_font(rr, 10, bold=True)
+    p.add_run().add_picture(str(FIG / file), width=Cm(14 if file == "Fig2.png" else 11))
+    para(doc, legend, size=10, space_after=12, line=1.0)
 
 
 def line_numbers(section):
@@ -195,8 +180,8 @@ def main():
         setattr(sec, side, Cm(2.5))
     line_numbers(sec)
     page_numbers(sec)
-    doc.core_properties.title = "How reliable are EEG microstates in routine clinical EEG?"
-    doc.core_properties.author = "Mohammed T. AlQarni, Nawaf Alghamdi, Mohammed Alasad"
+    doc.core_properties.title = "Reliability of EEG microstates in routine clinical EEG"
+    doc.core_properties.author = "Mohammed T. AlQarni, Nawaf Alghamdi"
 
     i = 0
     refs = []
@@ -206,7 +191,7 @@ def main():
         if not ln.strip():
             i += 1
             continue
-        tag = re.match(r"^(TITLE|RUNNING|AUTHORS|AFFIL|CORR|WORDS|KEYWORDS):\s*(.*)$", ln)
+        tag = re.match(r"^(TITLE|RUNNING|AUTHORS|AFFIL|CORR|ORCID|ACK|WORDS|KEYWORDS):\s*(.*)$", ln)
         if tag:
             k, v = tag.groups()
             if k == "TITLE":
@@ -214,11 +199,15 @@ def main():
             elif k == "AUTHORS":
                 para(doc, v, size=12, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=6)
             elif k == "AFFIL":
-                para(doc, v, size=11, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=12)
+                para(doc, v, size=11, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=4)
             elif k == "RUNNING":
                 para(doc, f"**Running title:** {v}", size=11, space_after=4)
             elif k == "CORR":
-                para(doc, v, size=11, space_after=4)
+                para(doc, v, size=11, space_after=4).paragraph_format.space_before = Pt(8)
+            elif k == "ORCID":
+                para(doc, f"**ORCID:** {v}", size=11, space_after=4)
+            elif k == "ACK":
+                para(doc, f"**Acknowledgements:** {v}", size=11, space_after=4)
             elif k == "WORDS":
                 para(doc, f"**Word count:** {v}", size=11, space_after=4)
                 doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
@@ -230,7 +219,7 @@ def main():
         if ln.startswith("# "):
             t = ln[2:].strip()
             in_refs = t == "References"
-            if t in ("Declarations", "References"):
+            if t in ("Statements and Declarations", "References"):
                 doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
             heading(doc, t, 1)
             i += 1

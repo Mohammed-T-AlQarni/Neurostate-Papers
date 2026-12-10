@@ -1,4 +1,5 @@
-"""Paper 3 figures (aggregate only) -> new_papers/paper3/manuscript/fig1..3.png (300 dpi)."""
+"""Paper 3 figures (aggregate only) -> new_papers/paper3/manuscript/Fig1..Fig4 (.png and .tif, 600 dpi).
+Brain Topography rules: no titles or captions inside the figures; Arial lettering; patterns (markers) besides colour."""
 import sys
 from pathlib import Path
 
@@ -31,7 +32,7 @@ def bands(ax):
                 transform=ax.get_xaxis_transform())
 
 
-def dotplot(ax, series, title):
+def dotplot(ax, series, xlim=(0, 1), xlabel="ICC(2,1), absolute agreement", show_bands=True):
     y = np.arange(len(COLS))[::-1].astype(float)
     off = np.linspace(-0.22, 0.22, len(series))
     for (name, vals, lo, hi, col, mk), o in zip(series, off):
@@ -42,12 +43,21 @@ def dotplot(ax, series, title):
     ax.set_yticks(y, LABELS)
     for k in (3.5, 7.5):
         ax.axhline(k, color=GRID, lw=0.8)
-    ax.set_xlim(0, 1)
+    ax.set_xlim(*xlim)
     ax.set_ylim(-1, len(COLS))
-    ax.set_xlabel("ICC(2,1), absolute agreement")
-    ax.set_title(title, loc="left", fontsize=9, color=INK, fontweight="bold", pad=14)
-    bands(ax)
+    ax.set_xlabel(xlabel)
+    if show_bands:
+        bands(ax)
+    else:
+        ax.grid(axis="x", color=GRID, lw=0.6)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=1, frameon=False, fontsize=7)
+
+
+def save(fig, n):
+    for ext in ("png", "tif"):
+        kw = {"pil_kwargs": {"compression": "tiff_lzw"}} if ext == "tif" else {}
+        fig.savefig(OUT / f"Fig{n}.{ext}", bbox_inches="tight", facecolor="white", dpi=600, **kw)
+    plt.close(fig)
 
 
 def icc_set(a, b, ci=False):
@@ -69,24 +79,22 @@ def main():
     allv = icc_set(v1, v2, ci=True)
     farv = icc_set(v1.loc[far], v2.reindex(far))
 
-    fig, ax = plt.subplots(figsize=(3.4, 4.6), dpi=300)
+    fig, ax = plt.subplots(figsize=(3.4, 4.6), dpi=600)
     dotplot(ax, [("Same recording: minutes 0-7 vs 7-14 (n = 2,029)", h[0], None, None, C1, "o"),
                  ("Two visits, all (n = 325), with 95% CI", *allv, C2, "s"),
                  ("Two visits, 1 year or more apart (n = 97)", farv[0], None, None, C3, "^")],
-            "Within a recording vs between visits")
-    fig.savefig(OUT / "fig1.png", bbox_inches="tight", facecolor="white")
-    plt.close(fig)
+            )
+    save(fig, 1)
 
     perm, _ = A.study_to_koenig()
     st = w(A.load("st19")).rename(columns={f"{m}_{s}": f"{m}_{kk}" for m in A.MEAS for s, kk in perm.items()})
-    fig, ax = plt.subplots(figsize=(3.4, 4.6), dpi=300)
+    fig, ax = plt.subplots(figsize=(3.4, 4.6), dpi=600)
     dotplot(ax, [("10 vs 19 electrodes", icc_set(k19, w(A.load("k10")))[0], None, None, C1, "o"),
                  ("Koenig 2002 maps vs study maps", icc_set(k19, st)[0], None, None, C2, "s"),
                  ("GFP-peak vs all-sample fitting", icc_set(k19, w(A.load("k19"), "smooth"))[0], None, None,
                   C3, "^")],
-            "Agreement between analysis choices (n = 2,094)")
-    fig.savefig(OUT / "fig3.png", bbox_inches="tight", facecolor="white")
-    plt.close(fig)
+            )
+    save(fig, 3)
 
     rows = []
     for k in (1, 2, 3, 5, 7, 10):
@@ -96,7 +104,7 @@ def main():
         v = icc_set(w(A.load(f"k19_h{k}a")), w(A.load(f"k19_h{k}b")))[0]
         rows.append(("half", k, np.median(v), np.percentile(v, 25), np.percentile(v, 75), min(v)))
     d = pd.DataFrame(rows, columns=["kind", "k", "med", "q1", "q3", "mn"])
-    fig, ax = plt.subplots(figsize=(3.4, 2.6), dpi=300)
+    fig, ax = plt.subplots(figsize=(3.4, 2.6), dpi=600)
     for kind, col, mk, lab in (("first", C1, "o", "First k minutes vs all 14 minutes"),
                                ("half", C2, "s", "Two separate k-minute pieces")):
         e = d[d.kind == kind]
@@ -109,14 +117,18 @@ def main():
     ax.set_xlabel("Minutes of clean EEG (k)")
     ax.set_ylabel("ICC(2,1), median of 12 measures")
     ax.grid(axis="y", color=GRID, lw=0.6)
-    ax.set_title("Recording length (n = 2,029 to 2,089)", loc="left", fontsize=9, color=INK, fontweight="bold")
     ax.legend(frameon=False, fontsize=7, loc="lower center", bbox_to_anchor=(0.55, 0.19))
-    fig.text(0.01, -0.13, "Line: median; band: middle half of the 12 measures. At 3 minutes one recording lowers "
-                          "the ICC of map C duration\nto about 0 (see text).", fontsize=6.5, color=INK2)
-    fig.savefig(OUT / "fig2.png", bbox_inches="tight", facecolor="white")
-    plt.close(fig)
+    save(fig, 2)
     d.to_csv(OUT / "fig2_data.csv", index=False)
     print(d.round(3).to_string())
+
+    q9 = pd.read_csv(A.RES / "q9_mdc_samplesize.csv").set_index("measure").reindex(COLS)
+    fig, ax = plt.subplots(figsize=(3.4, 4.6), dpi=600)
+    dotplot(ax, [("Same recording: minutes 0-7 vs 7-14 (n = 2,029)", q9.MDC95_same_recording_pct.values, None, None,
+                  C1, "o"),
+                 ("Two visits (n = 325)", q9.MDC95_pct.values, None, None, C2, "s")],
+            xlim=(0, 80), xlabel="Smallest detectable change, % of median", show_bands=False)
+    save(fig, 4)
 
 
 if __name__ == "__main__":

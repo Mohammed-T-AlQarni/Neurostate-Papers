@@ -25,3 +25,13 @@ template maps: Koenig et al. 2002, NeuroImage.
   listed twice in the recording table; duplicates are now dropped before the lookup.
 
 The plan in `plan/` is unchanged since the first push.
+
+## Amendment 4 and the Brain Topography version (11 Dec 2026)
+
+- `plan/PLAN.md` amendment 4 (commit 774f7f4) added two analyses after the Q1-Q7 results were seen and before
+  they were computed: Q8, how much of the change between visits a vigilance index explains, and Q9, the smallest
+  detectable change and sample sizes. Code: `code/p3_amend4.py`; results: `results/q8_state_trait.csv`,
+  `results/q9_mdc_samplesize.csv`. A within-person vigilance correction was added post hoc
+  (`results/q8_posthoc_person_centred.csv`) and is labelled post hoc in the manuscript.
+- The manuscript was revised for Brain Topography: two authors, new results (Tables 7-8, Fig. 4), figures without
+  in-figure titles at 600 dpi, and the journal's caption and declaration style.
