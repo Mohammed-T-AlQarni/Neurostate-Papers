@@ -142,3 +142,29 @@ Added before any reliability (ICC) value was computed; at this point only the pe
 
 The plan, its amendments and the analysis code are pushed to a GitHub repository before the ICCs are computed,
 as an outside timestamp.
+
+## Amendment 4 (11 Dec 2026): state vs trait, and the smallest real change
+
+Added after the Q1-Q7 results were seen (they are reported in results/paper3_results.md), and BEFORE either analysis
+below was computed. Both analyses are motivated by those results (moderate between-visit agreement, vigilance
+correlations); they are reported as planned in this amendment, and the paper states that they were added after the
+first results. Data: the 325 repeat-visit people, main setting (MICROSTATELAB peak fitting, Koenig maps, 19
+electrodes), the 12 measures (duration, occurrence, coverage of maps A-D); vigilance index v = log of the posterior
+alpha/theta ratio of each visit (already computed, work/visits/alpha_theta.csv).
+
+**Q8. State vs trait.**
+(a) For each measure, linear regression of the change between visits (visit 2 minus visit 1) on the change in v,
+with intercept; report the slope and R^2 (share of the between-visit change explained by the change in vigilance).
+(b) Vigilance-adjusted agreement: each value is corrected with the within-person slope b from (a),
+x_adj = x - b * (v - mean v over all 650 visits), and ICC(2,1) is computed on x_adj. To avoid fitting b on the same
+people it corrects, b is estimated by 10-fold cross-fitting over people (seed 2026): b for the people of one fold
+comes from the other nine folds. 95% intervals by resampling people (1,000 resamples, seed 2026, cross-fitting
+repeated in each resample). Reported next to the unadjusted ICC. The same is done for alpha peak frequency.
+
+**Q9. Smallest real change and sample sizes.**
+For each measure: standard error of measurement SEM = SD of the between-visit differences / sqrt(2); smallest
+detectable change MDC95 = 1.96 * sqrt(2) * SEM, in the measure's units and as % of its visit-1 median; the same from
+the two 7-minute halves of one recording (n = 2,029; measurement noise without a time gap). Sample sizes (two-sided
+alpha 0.05, power 0.80): (i) paired before/after design, n = ((1.96 + 0.84) * SD_diff / delta)^2; (ii) two
+independent groups, n per group = 2 * ((1.96 + 0.84) * SD_v1 / delta)^2; delta = 10% of the visit-1 median. Both
+unadjusted and, for (i), with vigilance-adjusted differences from Q8.
