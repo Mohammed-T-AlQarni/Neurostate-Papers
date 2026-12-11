@@ -1,0 +1,10 @@
+{
+ "author": 5,
+ "ai_rater": 5,
+ "date": "2026-12-11",
+ "ai_rater_confidence": "high",
+ "ai_rater_reason": "published map 4 is a central blob at the vertex ringed by the opposite polarity; our map 5 has the same layout",
+ "map3": 2,
+ "r_map3_koenigC": 0.9372058898260338,
+ "gate": true
+}

@@ -162,4 +162,15 @@ We report: how often an ordinary paired test gives p < .05 for any map after Bon
 
 ## Amendments
 
-None.
+### Amendment 1, 11 December 2026 (after cleaning was first run; before any map was learned, any measure computed or any report unlocked)
+
+1. **Reference channel.** In sets 1 and 13, Cz was the recording reference: it never changes in 574 of their 580 files. Its true value under that reference is zero, so in those two sets a Cz that never changes is set to zero, is not called bad, and becomes a normal channel after the average reference. Section 5.5 had treated it as flat and interpolated it, replacing a known value with an estimate. Any other channel that never changes is a dead electrode and is still bad and interpolated, as section 5.5 says.
+2. **Facts found, no change of method:** set 16 has all 19 of our channels (section 15). Set 9 labels O1 as "01" (a zero) in every file; it is read as O1. Octave 11.3.0 lacks MATLAB's `contains`, which MICROSTATELAB's `eeg_kMeans` calls; a 3-line stand-in is added on the path and the toolbox is unchanged.
+
+### Amendment 2, 11 December 2026 (record before unlocking the reports; no change of method)
+
+1. **Gate (section 6) passed.** Map 3 is the learned map closest to Koenig C (r = 0.937; 39 people, 284 set 13 awakenings). For map 4, the author and a separate AI agent, shown only the five map pictures and Bréchet's Figure 2, both chose the same map independently (the central map, numbered 5 in the picture). The main test is GEV(map 3) − GEV(that map).
+2. **Cleaning:** 1,606 of 1,630 awakenings kept (20 too many bad channels, 2 under 30 clean seconds, 1 too short, 1 file missing from its archive).
+3. **Dry run with shuffled reports (step 6) ran without error and changed nothing.** The sleep-state yardstick (8.1) compares sleep stages, not reports (it only keeps awakenings with experience, a subset that the dry run shuffled within blocks), so a close version of its result was seen in the dry run: the main contrast does **not** separate N2 from REM (p = 0.75 with 19 channels, 0.27 with 15), while all 15 measures together do (p < 0.001). The method is not changed because of this; section 9 already says how a null result is read in that case.
+4. **Code** (section 13, step 7): SHA-256 of the analysis code files, as listed in `sp_stats.py`, is `34178f31a1d353ad2547c265ce4da031069117c1d0fb15015b4374caace2c599`.
+
