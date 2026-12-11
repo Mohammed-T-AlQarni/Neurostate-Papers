@@ -174,3 +174,7 @@ We report: how often an ordinary paired test gives p < .05 for any map after Bon
 3. **Dry run with shuffled reports (step 6) ran without error and changed nothing.** The sleep-state yardstick (8.1) compares sleep stages, not reports (it only keeps awakenings with experience, a subset that the dry run shuffled within blocks), so a close version of its result was seen in the dry run: the main contrast does **not** separate N2 from REM (p = 0.75 with 19 channels, 0.27 with 15), while all 15 measures together do (p < 0.001). The method is not changed because of this; section 9 already says how a null result is read in that case.
 4. **Code** (section 13, step 7): SHA-256 of the analysis code files, as listed in `sp_stats.py`, is `34178f31a1d353ad2547c265ce4da031069117c1d0fb15015b4374caace2c599`.
 
+### Amendment 3, 11 December 2026 (correction of a count, after unlocking; no change of method)
+
+Amendment 1 says Cz never changes in "574 of their 580 files". That count was taken from a partial table. Counted over all files, Cz never changes in 589 of 595 files: all 308 in set 1 and 281 of 287 in set 13. The rule and the results are unchanged.
+
